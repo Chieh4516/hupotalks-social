@@ -1,0 +1,135 @@
+第 8 集「費米悖論」參考資料：依影片中第一次提到的時間排列，點時間可以跳到那一段。
+
+▍開場
+00:05 銀河系約一千億到四千億顆恆星、寬約十萬光年
+  NASA How Big is Space　https://science.nasa.gov/universe/exoplanets/our-milky-way-galaxy-how-big-is-space
+00:12 突破聆聽與南非的天線；到現在沒有確認的外星訊號
+  BL Scaling Up the Search　https://breakthroughlisten.site.ox.ac.uk/articles/scaling-search
+  arXiv 2509.09654　https://arxiv.org/abs/2509.09654
+00:56 1950 年夏天洛斯阿拉莫斯的午餐；《紐約客》飛碟與垃圾桶漫畫；推定年份
+  OSTI LA-10311-MS　https://www.osti.gov/biblio/5746675
+
+▍午餐桌上的一句話
+03:43 「大家都到哪裡去了」：三個人記得的句子不同；三十四年後才回憶
+04:04 費米問泰勒：十年內證明有東西比光快的機會
+04:30 費米悖論其實不太算悖論；費米當時問的是星際旅行做不做得到
+  Gray 2015 arXiv　https://arxiv.org/abs/1605.09187
+  Scientific American　https://www.scientificamerican.com/article/the-fermi-paradox-is-not-fermi-s-and-it-is-not-a-paradox/
+06:22 哈特 1975：現在的地球上沒有外星智慧生物；我們可能是第一個文明
+  Hart 1975 全文（中央大學天文所教材）　https://www.astro.ncu.edu.tw/~wchen/FindLife/mhart.htm
+
+▍黑板上的一道算式
+08:32 1961 年綠岸會議，德雷克把算式寫成議程；薩根也在場
+  SETI Drake Equation　https://www.seti.org/drake-equation-index
+  Linda Hall Library　https://www.lindahall.org/about/news/scientist-of-the-day/frank-drake/
+09:08 德雷克方程式的七項，最後一項是發訊號多少年
+10:35 1961 年的取值：答案看最後一項；代入算出二十到五千萬（推算）
+11:46 會後自稱海豚俱樂部、銀色海豚別針
+  Discover 2018-10-10　https://www.discovermagazine.com/the-order-of-the-dolphin-setis-secret-origin-story-399
+12:21 德雷克後來常說約一萬個；2022 年過世，九十二歲
+  NASA In Memoriam　https://astrobiology.nasa.gov/news/in-memoriam-frank-drake/
+
+▍豎起耳朵
+13:28 1960 年奧茲瑪計畫：二十六公尺天線、氫的頻道、只有雜音
+  SETI Ozma　https://archive.seti.org/project-ozma
+  NRAO　https://public.nrao.edu/?p=2166
+15:05 1977 年大耳朵望遠鏡的哇訊號：約七十二秒、背景的三十倍、再也沒出現
+  Ehman 20 週年說明　http://www.bigear.org/wow20th.htm
+16:46 2024 年的自然解釋：冰冷的氫氣雲被照亮（假說）
+  arXiv 2408.08513　https://arxiv.org/abs/2408.08513
+  Science News 2024-08-21　https://www.sciencenews.org/article/wow-signal-not-aliens
+
+▍天上有多少行星
+17:52 1995 年第一顆繞類太陽恆星的行星、2019 年諾貝爾獎
+  諾貝爾 2019　https://www.nobelprize.org/prizes/physics/2019/summary/
+18:16 克卜勒：盯著十五萬顆星、找到兩千六百多顆行星
+  NASA 2018-10-30　https://www.nasa.gov/news-release/nasa-retires-kepler-space-telescope-passes-planet-hunting-torch
+18:16 星光穿過行星大氣，看少了哪些顏色
+  NASA Biosignatures with Webb　https://astrobiology.nasa.gov/news/searching-for-biosignature-gases-with-webb/
+19:07 確認的系外行星超過六千四百顆（2026 年 12 月）
+  NASA Exoplanet Archive　https://exoplanetarchive.ipac.caltech.edu/
+19:14 每兩、三顆類太陽恆星就可能有一顆類地行星；最近一顆約二十光年（估計）
+  arXiv 2010.14812　https://arxiv.org/abs/2010.14812
+20:43 TRAPPIST-1：韋伯還沒看到明確大氣
+  NASA 2025-09-08　https://science.nasa.gov/missions/webb/nasa-webb-looks-at-earth-sized-habitable-zone-exoplanet-trappist-1-e/
+21:14 K2-18b：2025 年的生命跡象說法，重新分析認為證據不足
+  劍橋 2025-04-17　https://www.cam.ac.uk/stories/strongest-hints-of-biological-activity
+  Luque 2025　https://www.aanda.org/10.1051/0004-6361/202555580
+  Schmidt 2025　https://www.ipac.caltech.edu/publication/2025AJ....170..298S
+
+▍去得了嗎
+22:57 把銀河縮成台灣南北長：一光年約四公尺、最近的恆星十七公尺（推算）
+  行政院國情簡介　https://www.ey.gov.tw/state/4447F4A951A1EC45/094b1d53-de8d-4393-bde6-ab092969cce4
+23:15 最近的恆星約四點二光年
+  NASA Imagine　https://imagine.gsfc.nasa.gov/features/cosmic/nearest_star_info.html
+23:27 航海家一號 2026 年 11 月到達一光日；到最近的恆星七萬多年（推算）
+  NASA Voyager 1　https://science.nasa.gov/mission/voyager/voyager-1/
+24:43 光帆計畫暫停；有質量的東西追不上光
+  SciAm 2025　https://www.scientificamerican.com/article/the-quiet-demise-of-breakthrough-starshot-a-billionaires-interstellar/
+  MIT TR 2026-09-01　https://www.technologyreview.com/2026/09/01/1143247/ai-interstellar-journey-alpha-centauri/
+25:24 哈特：十分之一光速約六十五萬年走過大半個銀河；薩根與紐曼 1981 的反方看法
+  Wiley 2011　https://ar5iv.arxiv.org/html/1111.6131
+26:32 銀河系約一百三十億歲；殖民時間只占百分之二左右（推算）
+  ESA Gaia 2022-03-23　https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_finds_parts_of_the_Milky_Way_much_older_than_expected
+
+▍地球的聲音
+27:15 手機發射功率約零點幾到兩瓦，最小可到千分之一瓦；基地台一兩百瓦
+  arXiv 2304.13779　https://arxiv.org/abs/2304.13779
+27:50 無線電波的速度等於光速
+  NASA Anatomy of an Electromagnetic Wave　https://science.nasa.gov/ems/02_anatomy/
+28:14 1906 年以來的無線電泡泡約一百二十光年；五十光年內約一千多個恆星系統（推算）
+  EarthSky 2025-12-24　https://earthsky.org/space/earths-radio-bubble-extent-of-radio-signals/
+  PBS　https://www.pbs.org/wgbh/nova/space/shostack-seti.html
+29:09 外星人收到 1936 年電視是電影情節
+  Koberlein 2015　https://briankoberlein.com/blog/et-phone-home/
+29:40 全世界基地台的外洩：附近恆星用綠岸級望遠鏡聽不到；反過來我們也聽不到
+  曼徹斯特大學 2023-05-02　https://www.manchester.ac.uk/about/news/advancaliens-could-soon-detect-life-on-earth-say-scientists/
+31:38 下一代望遠鏡陣列差距會小很多，仍聽不到
+32:12 電視改數位與網路後，地球外洩變得不明顯
+  Science News 2010　https://www.sciencenews.org/article/can-you-hear-me-now
+  Space.com 2009　https://www.space.com/6864-aliens-lose-switch-digital-tv.html
+33:00 1974 年阿雷西博訊息：三分鐘、一千六百七十九個點、德雷克設計
+  Icarus 1975　https://ui.adsabs.harvard.edu/abs/10.1016/0019-1035%2875%2990116-5/abstract
+  國家地理　https://www.nationalgeographic.com/science/article/40-years-ago-earth-beamed-its-first-postcard-to-the-stars
+  NSF　https://www.nsf.gov/arecibo
+
+▍最難的一關
+35:29 大過濾器；哲學家希望火星上什麼都沒有
+  Hanson　https://mason.gmu.edu/~rhanson/greatfilter.html
+  Bostrom 2008　https://nickbostrom.com/extraterrestrial
+37:15 稀有地球的條件與後來的質疑
+  華大 2000-01-18　https://www.washington.edu/news/2000/01/18/we-are-not-alone-or-are-we
+  Horner & Jones 2008　https://arxiv.org/abs/0806.2795
+  Ramirez 2020　https://www.centauri-dreams.org/2020/06/26/a-20th-anniversary-review-of-ward-and-brownlees-rare-earth/
+
+▍太早，或太稀有
+39:33 我們可能來得太早：紅色小星星可以亮十兆年（有條件）
+  arXiv 1606.08448　https://arxiv.org/abs/1606.08448
+  CfA 2016-08-01　https://www.cfa.harvard.edu/news/earthly-life-premature-cosmic-perspective
+41:01 把不確定算進去，銀河裡只有我們的機率約一半，算進沒看到會更高
+  arXiv 1806.02404　https://arxiv.org/abs/1806.02404
+41:59 我們找過的範圍：從海裡舀起一個浴缸的水
+  arXiv 1809.07252　https://arxiv.org/abs/1809.07252
+
+▍安靜的理由
+43:32 1973 年動物園假說；1933 年齊奧爾科夫斯基「時候還沒到」
+  ADS Ball 1973　https://ui.adsabs.harvard.edu/abs/1973Icar...19..347B/abstract
+  Tsiolkovsky 1933 英譯　https://www.tsiolkovsky.org/?p=10281
+44:47 黑暗森林是《三體》的設定；2015 年主動發訊聲明；霍金說回應前要小心
+  JBIS 2015　https://ui.adsabs.harvard.edu/abs/2015JBIS...68..142Y/abstract
+  METI 聲明　https://setiathome.berkeley.edu/meti_statement_0.html
+  Space.com 2016　https://www.space.com/34184-stephen-hawking-afraid-alien-civilizations.html
+  Space.com 2015　https://www.space.com/29999-stephen-hawking-intelligent-alien-life-danger.html
+46:26 只聽不說就誰也聽不到；一來一回要好幾十年
+  arXiv physics/0611283　https://arxiv.org/abs/physics/0611283
+  California 2015-04-15　https://alumni.berkeley.edu/california-magazine/online/should-earth-try-phone-et-experts-clash-over-risks-alerting/
+
+▍還在聽
+48:11 艾倫望遠鏡陣列聽 3I/ATLAS：七千四百萬個訊號都是地球來的；BLC1 也是干擾
+  ScienceDaily 2026-06-23　https://sciencedaily.com/releases/2026/06/260621060309.htm
+  Sheikh 2021　https://www.nature.com/articles/s41550-021-01508-8
+  SETI ATA　https://www.seti.org/projects/ata
+50:04 2022 年中國天眼的候選訊號：是從地球來的
+  Universe Today 2022-06-22　https://www.universetoday.com/articles/chinese-astronomers-detect-an-interesting-probably-not-alien-signal-with-the-fast-radio-observatory
+
+發現錯誤歡迎留言，更正會寫在這裡和說明欄。
