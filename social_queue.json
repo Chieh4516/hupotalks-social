@@ -1,5 +1,5 @@
 {
- "_說明": "琥珀漫談社群待發清單（GitHub Actions 版）：只發 IG、Threads；FB 已用 Meta 平台排程。approved=true 才會發；at 是台灣時間。發布紀錄 social_post_state.json 由 Actions 自動提交。",
+ "_說明": "琥珀漫談社群待發清單（GitHub Actions 版）：只發 IG、Threads；FB 已用 Meta 平台排程。approved=true 才會發；at 是台灣時間。發布紀錄 social_post_state.json 由 Actions 自動提交。2026-12-11 起 IG 只發 Reels（有 video 的項目），圖卡貼文只發 Threads。",
  "image_base": "https://raw.githubusercontent.com/Chieh4516/hupotalks-social/main/cards/",
  "posts": [
   {
@@ -221,7 +221,6 @@
    "caption": "captions/e06_p1_文案.txt",
    "at": "2026-12-12T21:00:00+08:00",
    "platforms": [
-    "ig",
     "threads"
    ],
    "approved": true
@@ -231,7 +230,6 @@
    "caption": "captions/e06_p2_文案.txt",
    "at": "2026-12-14T20:10:00+08:00",
    "platforms": [
-    "ig",
     "threads"
    ],
    "approved": true
@@ -241,7 +239,6 @@
    "caption": "captions/e06_p3_文案.txt",
    "at": "2026-12-16T21:00:00+08:00",
    "platforms": [
-    "ig",
     "threads"
    ],
    "approved": true
@@ -284,7 +281,6 @@
    "caption": "captions/e07_p1_文案.txt",
    "at": "2026-12-19T21:00:00+08:00",
    "platforms": [
-    "ig",
     "threads"
    ],
    "approved": true
@@ -294,7 +290,6 @@
    "caption": "captions/e07_p2_文案.txt",
    "at": "2026-12-21T20:10:00+08:00",
    "platforms": [
-    "ig",
     "threads"
    ],
    "approved": true
@@ -304,7 +299,6 @@
    "caption": "captions/e07_p3_文案.txt",
    "at": "2026-12-23T21:00:00+08:00",
    "platforms": [
-    "ig",
     "threads"
    ],
    "approved": true
