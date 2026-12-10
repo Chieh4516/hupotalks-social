@@ -396,6 +396,50 @@
     "threads"
    ],
    "approved": true
+  },
+  {
+   "id": "e08_s01",
+   "caption": "captions/e08_s01_文案.txt",
+   "video": "e08_s01.mp4",
+   "at": "2026-12-29T22:00:00+08:00",
+   "platforms": [
+    "ig",
+    "threads"
+   ],
+   "approved": true
+  },
+  {
+   "id": "e08_s02",
+   "caption": "captions/e08_s02_文案.txt",
+   "video": "e08_s02.mp4",
+   "at": "2027-01-01T22:00:00+08:00",
+   "platforms": [
+    "ig",
+    "threads"
+   ],
+   "approved": true
+  },
+  {
+   "id": "e08_s03",
+   "caption": "captions/e08_s03_文案.txt",
+   "video": "e08_s03.mp4",
+   "at": "2027-01-07T22:00:00+08:00",
+   "platforms": [
+    "ig",
+    "threads"
+   ],
+   "approved": true
+  },
+  {
+   "id": "e08_s04",
+   "caption": "captions/e08_s04_文案.txt",
+   "video": "e08_s04.mp4",
+   "at": "2027-01-24T22:00:00+08:00",
+   "platforms": [
+    "ig",
+    "threads"
+   ],
+   "approved": true
   }
  ],
  "video_base": "https://raw.githubusercontent.com/Chieh4516/hupotalks-social/main/reels/"
