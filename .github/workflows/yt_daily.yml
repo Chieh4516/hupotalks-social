@@ -1,0 +1,48 @@
+name: YouTube 每日快照
+
+on:
+  schedule:
+    # 主要靠每天 21:05 的發文檢查手動觸發；GitHub 自己的排程常延遲，這兩個當保底（UTC）
+    - cron: "33 12 * * *"        # 台灣 20:33
+    - cron: "33 2 * * *"         # 台灣 10:33
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  # 2026-12-11：不和發文、留言共用 social-post。GitHub 同一組最多一個執行、一個排隊，
+  # 第三個進來會把排隊中的那個取消；分開才不會擠掉留言或發文。這支只改 data/yt_daily.json，提交時重試即可。
+  group: yt-daily
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 抓公開數字
+        env:
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+          TZ: Asia/Taipei
+        run: python yt_daily.py
+      - name: 提交快照
+        env:
+          TZ: Asia/Taipei
+        run: |
+          git config user.name "hupotalks-bot"
+          git config user.email "hupotalks-bot@users.noreply.github.com"
+          git add data/yt_daily.json
+          if git diff --cached --quiet; then echo "沒有變化"; exit 0; fi
+          git commit -m "YouTube 快照 $(date '+%m/%d %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase -q && git push && exit 0
+            echo "推送失敗，10 秒後重試（第 $i 次）"; sleep 10
+          done
+          exit 1
