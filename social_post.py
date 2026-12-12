@@ -22,6 +22,10 @@ FB 粉專、Instagram、Threads 用官方 API 發「圖卡＋文案」。FB 可�
               "platforms": ["fb","ig","threads"], "approved": false}]}
 文案檔格式：本文，接著【FB／Threads 結尾】【IG 結尾】【IG／FB 標籤】【Threads 主題】幾段；以「（」開頭的行是給人看的備註，不發出去。
 短影音（2026-11-20）：清單項目加 "video": "檔名"（放 reels/，video_base 開頭）就改發 IG Reels、Threads 影片；FB Reels 只用 schedule_fb 平台排程。
+Threads 原生寫法（2026-12-12）：文案檔可加【Threads 本文】【Threads 回覆】兩段（保留空行；「（」開頭的行不發）。
+  有【Threads 本文】時，Threads 只發這段（不接 FB 結尾的連結）；清單項目可加 "th_image": "檔名"（放 cards/）當 Threads 照片，沒有就用圖卡。
+  有【Threads 回覆】時，貼文發出後自動用自己的帳號回覆這段（放連結；第一個網址做成連結預覽）；回覆失敗不會重發本文，下次 due 只補回覆。
+  沒有這兩段時照舊：Threads 發共用本文＋FB 結尾。
 發布紀錄：social_post_state.json（每則每個平台的貼文 ID 與時間；發過不重發）、social_post_log.jsonl。
 """
 import json
@@ -171,7 +175,9 @@ def th_token():
 
 
 # ---------- 文案 ----------
-SECTIONS = {"【FB／Threads 結尾】": "link", "【IG 結尾】": "igtail", "【IG／FB 標籤】": "tags", "【Threads 主題】": "topic"}
+SECTIONS = {"【FB／Threads 結尾】": "link", "【IG 結尾】": "igtail", "【IG／FB 標籤】": "tags", "【Threads 主題】": "topic",
+            "【Threads 本文】": "thbody", "【Threads 回覆】": "threply"}
+KEEP_BLANK = ("body", "thbody", "threply")   # 這幾段保留空行（分段）
 
 
 def parse_caption(path):
@@ -183,29 +189,38 @@ def parse_caption(path):
             cur = SECTIONS[head]
             parts[cur] = []
             continue
-        if cur != "body" and (line.startswith("（") or not line.strip()):
+        if line.startswith("（") and cur != "body":
+            continue
+        if not line.strip() and cur not in KEEP_BLANK:
             continue
         parts[cur].append(line)
     body = "\n".join(parts["body"]).strip()
     one = lambda k: "\n".join(parts.get(k, [])).strip()
     return {"body": body, "link": one("link"), "igtail": one("igtail"), "tags": one("tags"),
-            "topic": one("topic").lstrip("#")}
+            "topic": one("topic").lstrip("#"), "thbody": one("thbody"), "threply": one("threply")}
 
 
 def compose(post):
     c = parse_caption(post["caption"])
     fb = "\n\n".join(x for x in (c["body"], c["link"], c["tags"]) if x)
     ig = "\n\n".join(x for x in (c["body"], c["igtail"], c["tags"]) if x)
-    th = "\n\n".join(x for x in (c["body"], c["link"]) if x)
+    th = c["thbody"] or "\n\n".join(x for x in (c["body"], c["link"]) if x)
     if len(th) > 500:
         raise ApiError(f"{post['id']} Threads 文字 {len(th)} 字，超過 500")
+    if len(c["threply"]) > 500:
+        raise ApiError(f"{post['id']} Threads 回覆 {len(c['threply'])} 字，超過 500")
     if len(ig) > 2200:
         raise ApiError(f"{post['id']} IG 文字 {len(ig)} 字，超過 2200")
-    return {"fb": fb, "ig": ig, "threads": th, "topic": c["topic"]}
+    return {"fb": fb, "ig": ig, "threads": th, "topic": c["topic"], "th_reply": c["threply"]}
 
 
 def image_url(q, post):
     return q["image_base"] + post.get("image", post["id"] + ".jpg")
+
+
+def th_image_url(q, post):
+    """Threads 原生寫法（2026-12-12）：有 th_image 就用那張真實照片，沒有就用圖卡。"""
+    return q["image_base"] + post["th_image"] if post.get("th_image") else image_url(q, post)
 
 
 def video_url(q, post):
@@ -264,7 +279,7 @@ def publish(platform, q, post, really=True):
         return call("POST", f"{FB}/{igid}/media_publish", {"creation_id": c, "access_token": t})["id"]
     if platform == "threads":
         t = th_token()
-        c = call("POST", f"{TH}/me/threads", {"media_type": "IMAGE", "image_url": img, "text": txt["threads"],
+        c = call("POST", f"{TH}/me/threads", {"media_type": "IMAGE", "image_url": th_image_url(q, post), "text": txt["threads"],
                                               "topic_tag": txt["topic"] or None, "access_token": t})["id"]
         wait_ready(TH, c, t, "status")
         if not really:
@@ -272,6 +287,18 @@ def publish(platform, q, post, really=True):
         time.sleep(5)
         return call("POST", f"{TH}/me/threads_publish", {"creation_id": c, "access_token": t})["id"]
     raise SystemExit(f"🔴 不認得的平台 {platform}")
+
+
+def publish_th_reply(post, parent_id):
+    """在自己剛發的 Threads 貼文下回覆【Threads 回覆】那段（2026-12-12；需 threads_manage_replies）。"""
+    text = compose(post)["th_reply"]
+    t = th_token()
+    link = re.search(r"https?://\S+", text)
+    c = call("POST", f"{TH}/me/threads", {"media_type": "TEXT", "text": text, "reply_to_id": parent_id,
+                                          "link_attachment": link.group(0) if link else None, "access_token": t})["id"]
+    wait_ready(TH, c, t, "status")
+    time.sleep(5)
+    return call("POST", f"{TH}/me/threads_publish", {"creation_id": c, "access_token": t})["id"]
 
 
 def schedule_fb(q, post, state):
@@ -331,11 +358,31 @@ def find(q, pid):
     return p
 
 
+def do_th_reply(post, state):
+    """Threads 本文已發、有【Threads 回覆】、還沒回覆 → 補回覆；失敗只記錄，下次 due 再試，不重發本文。"""
+    done = state.get(post["id"], {})
+    if "threads" not in done or "threads_reply" in done:
+        return True
+    try:
+        if not compose(post)["th_reply"]:
+            return True
+        rid = publish_th_reply(post, done["threads"]["id"])
+    except ApiError as e:
+        print(f"🔴 {post['id']} threads 回覆失敗：{e}")
+        log(id=post["id"], platform="threads_reply", ok=False, error=str(e))
+        return False
+    done["threads_reply"] = {"id": rid, "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    save(STATE, state)
+    log(id=post["id"], platform="threads_reply", ok=True, post_id=rid)
+    print(f"✅ {post['id']} threads 回覆已發布：{rid}")
+    return True
+
+
 def do_post(q, post, platform, state):
     done = state.setdefault(post["id"], {})
     if platform in done:
         print(f"⏭ {post['id']} {platform} 已發過（{done[platform]['id']}）")
-        return True
+        return do_th_reply(post, state) if platform == "threads" else True
     try:
         rid = publish(platform, q, post)
     except ApiError as e:
@@ -346,6 +393,9 @@ def do_post(q, post, platform, state):
     save(STATE, state)
     log(id=post["id"], platform=platform, ok=True, post_id=rid)
     print(f"✅ {post['id']} {platform} 已發布：{rid}")
+    if platform == "threads":
+        time.sleep(3)
+        return do_th_reply(post, state)
     return True
 
 
@@ -372,11 +422,17 @@ def main():
         print(f"{'影片：' + video_url(q, p) if p.get('video') else '圖卡：' + image_url(q, p)}\n時間：{p['at']}　平台：{p['platforms']}　核可：{p['approved']}")
         for k in PLATFORMS:
             print(f"\n===== {k}（{len(t[k])} 字）=====\n{t[k]}")
+        if not p.get("video"):
+            print(f"\n===== Threads 照片：{th_image_url(q, p)}")
+        if t["th_reply"]:
+            print(f"\n===== Threads 回覆（{len(t['th_reply'])} 字）=====\n{t['th_reply']}")
         print(f"\n===== Threads 主題：{t['topic']}")
     elif cmd == "test":
         p = find(q, a[1])
         try:
             print(f"✅ {a[2]}：{publish(a[2], q, p, really=False)}")
+            if a[2] == "threads" and compose(p)["th_reply"]:
+                print("（回覆要等本文真的發出後才能建立，test 不測回覆；內容用 preview 看）")
         except ApiError as e:
             print(f"🔴 {a[2]}：{e}")
     elif cmd == "post":
