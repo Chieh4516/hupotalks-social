@@ -10,6 +10,8 @@
   python yt_comment.py check     # 只讀：換權杖、列出每集的公開狀態與是否已留言
   python yt_comment.py due       # 到時間、已公開、還沒留言的就發；發完開 Issue（排程用）
 清單 yt_comment_queue.json；紀錄 yt_comment_state.json（每集的留言 ID；發過不重發）。
+2026-12-14 起（第 7 集）：清單項目可加 "pin_file"（互動問句短留言）。先發來源留言、再發短留言；
+Studio 改成置頂「短留言」，來源留言不置頂（優化計畫 3.2）。紀錄多一個 pin_id。
 """
 import json
 import os
@@ -111,24 +113,25 @@ def existing_comment(tok, vid, channel, text):
     return None
 
 
-def open_issue(ep, cid):
+def open_issue(ep, cid, pid=None):
     repo, gh = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
     if not (repo and gh):
         print("（不在 GitHub Actions，跳過開 Issue）")
         return
     vid = ep["video_id"]
     todo = "\n".join(f"- [ ] {x}" for x in ep["studio_todo"])
-    body = (f"第 {ep['no']} 集「{ep['title']}」已公開，來源留言已發出（`{cid}`）。\n\n"
+    pin = f"置頂用的短留言已發出（`{pid}`）。" if pid else ""
+    body = (f"第 {ep['no']} 集「{ep['title']}」已公開，來源留言已發出（`{cid}`）。{pin}\n\n"
             f"影片：https://youtu.be/{vid}\nStudio：https://studio.youtube.com/video/{vid}/edit\n\n"
             f"**請到 YouTube Studio（手機 App 也可以）：**\n{todo}\n\n做完把這則 Issue 關掉。")
     try:
         r = http("POST", f"https://api.github.com/repos/{repo}/issues",
-                 body={"title": f"第 {ep['no']} 集已公開：請到 Studio 置頂來源留言", "body": body},
+                 body={"title": f"第 {ep['no']} 集已公開：請到 Studio 置頂{'互動問句短留言' if pid else '來源留言'}", "body": body},
                  headers={"Authorization": f"Bearer {gh}", "Accept": "application/vnd.github+json",
                           "Content-Type": "application/json"})
         print(f"📋 已開 Issue：{r.get('html_url')}")
     except ApiError as e:
-        print(f"⚠️ 開 Issue 失敗（{e}）；留言已發出，請自己到 Studio 置頂")
+        print(f"⚠️ 開 Issue 失敗（{e}）；留言已發出，請自己到 Studio 置頂（有短留言就置頂短留言）")
 
 
 def main():
@@ -137,8 +140,11 @@ def main():
         sys.exit(__doc__)
     q, state = load(QUEUE, {"episodes": []}), load(STATE, {})
     now = datetime.now(timezone.utc)
+    def pending(ep):
+        d = state.get(ep["id"], {})
+        return not d.get("comment_id") or (ep.get("pin_file") and not d.get("pin_id"))
     if cmd == "due" and not any(
-            not state.get(ep["id"], {}).get("comment_id")
+            pending(ep)
             and now >= datetime.fromisoformat(ep["publish_at"].replace("Z", "+00:00")) for ep in q["episodes"]):
         print("沒有到時間要留言的影片")
         return
@@ -160,7 +166,7 @@ def main():
             print(f"{key} {vid} {priv:8} 公開時間 {at.astimezone().strftime('%m/%d %H:%M')}  留言 {len(text)} 字  "
                   f"{'已留言 ' + done['comment_id'] if done.get('comment_id') else '未留言'}")
             continue
-        if done.get("comment_id") or now < at:
+        if not pending(ep) or now < at:
             continue
         if priv != "public":
             if now > at + LATE:
@@ -173,22 +179,37 @@ def main():
             print(f"🔴 {key} 留言 {len(text)} 字超過上限，不自動刪改")
             bad += 1
             continue
+        def post(t, label):
+            c = existing_comment(tok, vid, v["snippet"]["channelId"], t)
+            if c:
+                print(f"⏭ {key} 頻道已經有這則{label}（{c}），不重發")
+                return c
+            r = yt("POST", "commentThreads", tok, {"part": "snippet"},
+                   {"snippet": {"videoId": vid, "topLevelComment": {"snippet": {"textOriginal": t}}}})
+            print(f"✅ {key} {label}已發出（{len(t)} 字，{r['id']}）")
+            return r["id"]
+        cid = done.get("comment_id")
         try:
-            cid = existing_comment(tok, vid, v["snippet"]["channelId"], text)
-            if cid:
-                print(f"⏭ {key} 頻道已經有這則留言（{cid}），不重發")
-            else:
-                r = yt("POST", "commentThreads", tok, {"part": "snippet"},
-                       {"snippet": {"videoId": vid, "topLevelComment": {"snippet": {"textOriginal": text}}}})
-                cid = r["id"]
-                print(f"✅ {key} 來源留言已發出（{len(text)} 字，{cid}）")
+            if not cid:
+                cid = post(text, "來源留言")
+                done = {"comment_id": cid, "at": now.isoformat(timespec="seconds")}
+                state[key] = done
+                save(STATE, state)
+            pid = done.get("pin_id")
+            if ep.get("pin_file") and not pid:
+                pid = post((ROOT / ep["pin_file"]).read_text(encoding="utf-8").strip(), "置頂短留言")
+                done["pin_id"] = pid
+                state[key] = done
+                save(STATE, state)
         except ApiError as e:
             print(f"🔴 {key} 留言失敗：{e}")
             bad += 1
             continue
-        state[key] = {"comment_id": cid, "at": now.isoformat(timespec="seconds")}
-        save(STATE, state)
-        open_issue(ep, cid)
+        if not done.get("issue"):
+            open_issue(ep, cid, pid)
+            done["issue"] = True
+            state[key] = done
+            save(STATE, state)
     if cmd == "due":
         print("完成" if not bad else f"🔴 {bad} 個問題")
     sys.exit(1 if bad else 0)
