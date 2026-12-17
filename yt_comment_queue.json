@@ -121,6 +121,22 @@
         "確認付費宣傳為「否」"
       ],
       "pin_file": "yt_comments/e08_pin.txt"
+    },
+    {
+      "id": "e09",
+      "no": 9,
+      "title": "恐龍滅絕",
+      "video_id": "PodCU9AAjjs",
+      "publish_at": "2027-01-04T12:00:00Z",
+      "comment_file": "yt_comments/e09.txt",
+      "studio_todo": [
+        "把「互動問句」那則短留言置頂（留言旁「⋮」→ 置頂）；來源留言不置頂",
+        "確認資訊卡兩張：12:12 → 第 7 集、48:21 → 第 5 集，片尾畫面三個元素（12/17 已加）",
+        "取消「允許自動新增地點」",
+        "取消「允許自動顯示概念」",
+        "確認付費宣傳為「否」"
+      ],
+      "pin_file": "yt_comments/e09_pin.txt"
     }
   ]
 }
