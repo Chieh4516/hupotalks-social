@@ -1272,7 +1272,7 @@
   "views": 13148
  },
  "2026-12-22": {
-  "at": "2026-12-22T05:15",
+  "at": "2026-12-22T17:26",
   "public_videos": 19,
   "subscribers": 35,
   "videos": {
@@ -1282,7 +1282,7 @@
     "likes": 19,
     "published": "2026-12-18T14:00:05Z",
     "title": "霍金辦了一場時間旅行者派對，為什麼沒有人來？",
-    "views": 1221
+    "views": 1223
    },
    "0_j1cBRGEyI": {
     "comments": 1,
@@ -1290,7 +1290,7 @@
     "likes": 0,
     "published": "2026-12-14T12:00:16Z",
     "title": "時間是什麼？你的頭，比你的腳老一點點｜助眠故事",
-    "views": 176
+    "views": 177
    },
    "9g_NJdecScg": {
     "comments": 0,
@@ -1330,7 +1330,7 @@
     "likes": 20,
     "published": "2026-12-11T14:00:30Z",
     "title": "大金字塔裡，為什麼有一段沒人進去過的空間？",
-    "views": 1255
+    "views": 1256
    },
    "LK8QQ81zGdc": {
     "comments": 0,
@@ -1354,7 +1354,7 @@
     "likes": 2,
     "published": "2026-12-07T12:00:03Z",
     "title": "人類演化？地球上曾有好幾種人類，為什麼只剩我們｜助眠故事",
-    "views": 374
+    "views": 376
    },
    "VkrM203hRg4": {
     "comments": 2,
@@ -1362,7 +1362,7 @@
     "likes": 0,
     "published": "2026-12-21T12:00:11Z",
     "title": "地球46億年？壓成一天，人類只在最後六秒｜助眠故事",
-    "views": 10
+    "views": 14
    },
    "YUIrso08doI": {
     "comments": 6,
@@ -1375,10 +1375,10 @@
    "_E_pqGNC66o": {
     "comments": 2,
     "duration": "PT55S",
-    "likes": 10,
+    "likes": 13,
     "published": "2026-12-20T14:00:28Z",
     "title": "有人把「吃飽了沒」送進太空，現在飛到哪了？",
-    "views": 704
+    "views": 742
    },
    "_SR1nhO3W-M": {
     "comments": 0,
@@ -1429,6 +1429,6 @@
     "views": 2077
    }
   },
-  "views": 13404
+  "views": 13565
  }
 }
