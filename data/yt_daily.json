@@ -1432,9 +1432,9 @@
   "views": 13565
  },
  "2026-12-23": {
-  "at": "2026-12-23T03:34",
+  "at": "2026-12-23T17:01",
   "public_videos": 20,
-  "subscribers": 36,
+  "subscribers": 37,
   "videos": {
    "-cSTO95QV9o": {
     "comments": 0,
@@ -1442,7 +1442,7 @@
     "likes": 19,
     "published": "2026-12-18T14:00:05Z",
     "title": "霍金辦了一場時間旅行者派對，為什麼沒有人來？",
-    "views": 1224
+    "views": 1225
    },
    "0_j1cBRGEyI": {
     "comments": 1,
@@ -1482,7 +1482,7 @@
     "likes": 32,
     "published": "2026-12-08T14:00:37Z",
     "title": "台灣海峽撈起的下巴骨，主人不是我們這種人？",
-    "views": 1594
+    "views": 1596
    },
    "FsWRfvswluc": {
     "comments": 0,
@@ -1514,7 +1514,7 @@
     "likes": 2,
     "published": "2026-12-07T12:00:03Z",
     "title": "人類演化？地球上曾有好幾種人類，為什麼只剩我們｜助眠故事",
-    "views": 377
+    "views": 379
    },
    "VkrM203hRg4": {
     "comments": 2,
@@ -1522,7 +1522,7 @@
     "likes": 0,
     "published": "2026-12-21T12:00:11Z",
     "title": "地球46億年？壓成一天，人類只在最後六秒｜助眠故事",
-    "views": 13
+    "views": 27
    },
    "YUIrso08doI": {
     "comments": 6,
@@ -1535,10 +1535,10 @@
    "_E_pqGNC66o": {
     "comments": 2,
     "duration": "PT55S",
-    "likes": 14,
+    "likes": 15,
     "published": "2026-12-20T14:00:28Z",
     "title": "有人把「吃飽了沒」送進太空，現在飛到哪了？",
-    "views": 781
+    "views": 784
    },
    "_SR1nhO3W-M": {
     "comments": 0,
@@ -1578,15 +1578,15 @@
     "likes": 1,
     "published": "2026-11-16T12:00:01Z",
     "title": "宇宙有多大？把地球縮成一粒沙，最近的星星在新加坡｜助眠故事",
-    "views": 574
+    "views": 576
    },
    "jmMc6XXslUM": {
     "comments": 0,
     "duration": "PT58S",
-    "likes": 4,
+    "likes": 6,
     "published": "2026-12-22T14:00:17Z",
     "title": "地球 46 億年壓成一天，人類在幾點出現？",
-    "views": 249
+    "views": 526
    },
    "mGvPbp8lOYA": {
     "comments": 0,
@@ -1597,6 +1597,6 @@
     "views": 2077
    }
   },
-  "views": 13565
+  "views": 14053
  }
 }
