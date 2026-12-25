@@ -1768,9 +1768,9 @@
   "views": 14373
  },
  "2026-12-25": {
-  "at": "2026-12-25T03:08",
+  "at": "2026-12-25T17:25",
   "public_videos": 21,
-  "subscribers": 39,
+  "subscribers": 41,
   "videos": {
    "-cSTO95QV9o": {
     "comments": 0,
@@ -1786,15 +1786,15 @@
     "likes": 0,
     "published": "2026-12-14T12:00:16Z",
     "title": "時間是什麼？你的頭，比你的腳老一點點｜助眠故事",
-    "views": 178
+    "views": 179
    },
    "53TPgzwda1Y": {
-    "comments": 3,
+    "comments": 6,
     "duration": "PT57S",
-    "likes": 24,
+    "likes": 40,
     "published": "2026-12-24T14:00:08Z",
     "title": "撥 117 聽到的那聲「嗶」，就是最準的一秒？",
-    "views": 1263
+    "views": 1581
    },
    "9g_NJdecScg": {
     "comments": 0,
@@ -1858,7 +1858,7 @@
     "likes": 2,
     "published": "2026-12-07T12:00:03Z",
     "title": "人類演化？地球上曾有好幾種人類，為什麼只剩我們｜助眠故事",
-    "views": 382
+    "views": 386
    },
    "VkrM203hRg4": {
     "comments": 2,
@@ -1866,7 +1866,7 @@
     "likes": 0,
     "published": "2026-12-21T12:00:11Z",
     "title": "地球46億年？壓成一天，人類只在最後六秒｜助眠故事",
-    "views": 65
+    "views": 68
    },
    "YUIrso08doI": {
     "comments": 6,
@@ -1930,7 +1930,7 @@
     "likes": 7,
     "published": "2026-12-22T14:00:17Z",
     "title": "地球 46 億年壓成一天，人類在幾點出現？",
-    "views": 753
+    "views": 755
    },
    "mGvPbp8lOYA": {
     "comments": 0,
@@ -1941,6 +1941,6 @@
     "views": 2077
    }
   },
-  "views": 14431
+  "views": 15824
  }
 }
