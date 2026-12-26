@@ -1944,9 +1944,9 @@
   "views": 15824
  },
  "2026-12-26": {
-  "at": "2026-12-26T02:56",
+  "at": "2026-12-26T16:58",
   "public_videos": 22,
-  "subscribers": 46,
+  "subscribers": 47,
   "videos": {
    "-cSTO95QV9o": {
     "comments": 0,
@@ -1967,18 +1967,18 @@
    "53TPgzwda1Y": {
     "comments": 6,
     "duration": "PT57S",
-    "likes": 51,
+    "likes": 54,
     "published": "2026-12-24T14:00:08Z",
     "title": "撥 117 聽到的那聲「嗶」，就是最準的一秒？",
-    "views": 1891
+    "views": 2282
    },
    "9cKIbaJiY30": {
     "comments": 0,
     "duration": "PT57S",
-    "likes": 10,
+    "likes": 14,
     "published": "2026-12-25T14:00:39Z",
     "title": "海浪打出來的洞，為什麼掛在山壁上？玉山還在長高嗎",
-    "views": 462
+    "views": 574
    },
    "9g_NJdecScg": {
     "comments": 0,
@@ -2114,7 +2114,7 @@
     "likes": 9,
     "published": "2026-12-22T14:00:17Z",
     "title": "地球 46 億年壓成一天，人類在幾點出現？",
-    "views": 758
+    "views": 760
    },
    "mGvPbp8lOYA": {
     "comments": 0,
@@ -2125,6 +2125,6 @@
     "views": 2077
    }
   },
-  "views": 16131
+  "views": 17064
  }
 }
