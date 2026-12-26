@@ -137,6 +137,22 @@
         "確認付費宣傳為「否」"
       ],
       "pin_file": "yt_comments/e09_pin.txt"
+    },
+    {
+      "id": "e10",
+      "no": 10,
+      "title": "南島語族",
+      "video_id": "k997YwGVtUY",
+      "publish_at": "2027-01-11T12:00:00Z",
+      "comment_file": "yt_comments/e10.txt",
+      "studio_todo": [
+        "把「互動問句」那則短留言置頂（留言旁「⋮」→ 置頂）；來源留言不置頂",
+        "確認資訊卡兩張：12:57 → 第 5 集、27:47 → 第 4 集，片尾畫面三個元素",
+        "取消「允許自動新增地點」",
+        "取消「允許自動顯示概念」",
+        "確認付費宣傳為「否」"
+      ],
+      "pin_file": "yt_comments/e10_pin.txt"
     }
   ]
 }
