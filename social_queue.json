@@ -637,6 +637,28 @@
     "threads"
    ],
    "approved": true
+  },
+  {
+   "id": "e04_s03",
+   "caption": "captions/e04_s03_文案.txt",
+   "video": "e04_s03.mp4",
+   "at": "2026-12-30T22:00:00+08:00",
+   "platforms": [
+    "ig",
+    "threads"
+   ],
+   "approved": true
+  },
+  {
+   "id": "e04_s04",
+   "caption": "captions/e04_s04_文案.txt",
+   "video": "e04_s04.mp4",
+   "at": "2027-01-27T22:00:00+08:00",
+   "platforms": [
+    "ig",
+    "threads"
+   ],
+   "approved": true
   }
  ],
  "video_base": "https://raw.githubusercontent.com/Chieh4516/hupotalks-social/main/reels/"
