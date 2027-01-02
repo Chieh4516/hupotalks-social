@@ -3352,7 +3352,7 @@
   "views": 20902
  },
  "2027-01-02": {
-  "at": "2027-01-02T04:20",
+  "at": "2027-01-02T17:33",
   "public_videos": 28,
   "subscribers": 58,
   "videos": {
@@ -3434,7 +3434,7 @@
     "likes": 0,
     "published": "2027-01-01T14:00:09Z",
     "title": "外星人偷走了紐約的垃圾桶？費米的那頓午餐",
-    "views": 47
+    "views": 49
    },
    "FsWRfvswluc": {
     "comments": 0,
@@ -3442,7 +3442,7 @@
     "likes": 20,
     "published": "2026-12-11T14:00:30Z",
     "title": "大金字塔裡，為什麼有一段沒人進去過的空間？",
-    "views": 1273
+    "views": 1275
    },
    "KoizGG99JHo": {
     "comments": 0,
@@ -3450,7 +3450,7 @@
     "likes": 2,
     "published": "2026-12-31T14:00:05Z",
     "title": "地球曾經整顆結冰？把冰融掉的，是火山",
-    "views": 290
+    "views": 326
    },
    "LK8QQ81zGdc": {
     "comments": 0,
@@ -3490,7 +3490,7 @@
     "likes": 2,
     "published": "2026-12-28T12:00:29Z",
     "title": "【費米悖論】上千億顆恆星，為什麼找不到一個外星人？",
-    "views": 819
+    "views": 818
    },
    "YUIrso08doI": {
     "comments": 7,
@@ -3581,6 +3581,6 @@
     "views": 107
    }
   },
-  "views": 21107
+  "views": 21196
  }
 }
