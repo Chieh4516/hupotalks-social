@@ -84,3 +84,5 @@
 {"id": "e07_s03", "platform": "threads", "ok": true, "post_id": "17967598044000636", "time": "2026-12-31T14:11:26+00:00"}
 {"id": "e08_s02", "platform": "ig", "ok": true, "post_id": "18000338292117474", "time": "2027-01-01T14:08:05+00:00"}
 {"id": "e08_s02", "platform": "threads", "ok": true, "post_id": "18480067939137817", "time": "2027-01-01T14:09:06+00:00"}
+{"id": "e09_p1", "platform": "threads", "ok": true, "post_id": "17903440380615458", "time": "2027-01-02T13:08:38+00:00"}
+{"id": "e09_p1", "platform": "threads_reply", "ok": true, "post_id": "17965455012318635", "time": "2027-01-02T13:08:51+00:00"}
